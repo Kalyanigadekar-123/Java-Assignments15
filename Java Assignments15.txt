@@ -1,0 +1,146 @@
+ 		
+
+			PART A – THEORY QUESTIONS
+
+
+1) Fail-Fast and Fail-Safe Iterators
+Ans:-Fail-fast iterators immediately throw a ConcurrentModificationException if the collection is modified while iterating (except through the iterator’s own remove() method). 
+-They work on the original collection and check a modification count internally. 
+-Examples include ArrayList, HashMap, and HashSet. 
+-They are fast because they do not create a copy of the collection.
+-Fail-safe iterators do not throw exceptions if the collection is modified during iteration.
+- Instead, they work on a cloned copy of the collection. Because of this, changes made after iterator creation are not reflected during iteration. 
+-Examples include CopyOnWriteArrayList and ConcurrentHashMap. 
+-They are safer in multi-threaded environments but require extra memory.
+
+2) Iterator Interface
+-The Iterator interface is used to traverse elements of a collection one by one.
+- It is available in the java.util package and works with all collection classes like ArrayList, HashSet, etc.
+- It provides a uniform way to access elements without exposing the internal structure of the collection.
+-The main methods of the Iterator interface are hasNext(), next(), and remove(). 
+-hasNext() checks if more elements are available, next() returns the next element, and remove() removes the current element. -
+It moves only in the forward direction.
+
+3) ListIterator Interface
+-The ListIterator interface extends the Iterator interface and is used specifically with List implementations like ArrayList and LinkedList. 
+-It allows traversal in both forward and backward directions. This makes it more powerful than the normal Iterator.
+-It provides additional methods such as hasPrevious(), previous(), add(), and set(). 
+-Using these methods, we can modify elements while iterating. Therefore, ListIterator is more flexible compared to the simple Iterator.
+
+4) Comparable and Comparator Interfaces
+-Comparable is an interface used to define the natural sorting order of objects. 
+-It is available in the java.lang package and contains only one method: compareTo(). A class implements this interface to define its default sorting logic (for example, sorting students by roll number).
+-Comparator is used to define custom sorting logic. It is available in the java.util package and contains the compare() method. 
+-We can create multiple comparator classes to sort objects in different ways (for example, by name, marks, or age).
+
+
+5) Difference Between Comparable and Comparator
+-Comparable is implemented by the class whose objects need to be sorted, while Comparator is implemented in a separate class. 
+-Comparable provides a single sorting logic, but Comparator allows multiple sorting logics.
+-Comparable uses the compareTo() method, whereas Comparator uses the compare() method. 
+-Comparable is used for natural ordering, while Comparator is used for customized ordering. 
+-Therefore, Comparator provides more flexibility than Comparable.
+
+
+ 		PART B – PROGRAMMING QUESTIONS
+
+
+1) Count Occurrences of Words using HashMap
+Ans:-
+import java.util.*;
+public class WordCount {
+    public static void main(String[] args) {
+        String str = "java is easy and java is powerful";
+        String[] words = str.split(" ");
+
+        HashMap<String, Integer> map = new HashMap<>();
+
+        for(String word : words) {
+            map.put(word, map.getOrDefault(word, 0) + 1);
+        }
+        System.out.println("Word Count: " + map);
+    }
+}
+
+
+2) Find Duplicate Characters using HashMap
+
+Ans:-
+import java.util.*;
+public class DuplicateCharacters {
+    public static void main(String[] args) {
+        String str = "programming";
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for(char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+        System.out.println("Duplicate Characters:");
+        for(Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if(entry.getValue() > 1) {
+                System.out.println(entry.getKey() + " = " + entry.getValue());
+            }
+        }
+    }
+}
+
+
+3) Sort HashMap by Keys
+
+Ans:-
+import java.util.*;
+public class SortByKeys {
+    public static void main(String[] args) {
+        HashMap<String, Integer> map = new HashMap<>();
+        map.put("Banana", 2);
+        map.put("Apple", 5);
+        map.put("Mango", 3);
+
+        TreeMap<String, Integer> sortedMap = new TreeMap<>(map);
+
+        System.out.println("Sorted by Keys: " + sortedMap);
+    }
+}
+
+
+4) Sort HashMap by Values
+
+Anas:-
+import java.util.*;
+public class SortByValues {
+    public static void main(String[] args) {
+        HashMap<String, Integer> map = new HashMap<>();
+        map.put("Banana", 2);
+        map.put("Apple", 5);
+        map.put("Mango", 3);
+
+        List<Map.Entry<String, Integer>> list = new ArrayList<>(map.entrySet());
+
+        list.sort(Map.Entry.comparingByValue());
+
+        for(Map.Entry<String, Integer> entry : list) {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+        }
+    }
+}
+
+
+5) Merge Two HashMaps
+
+Ans:-
+import java.util.*;
+public class MergeHashMaps {
+    public static void main(String[] args) {
+        HashMap<String, Integer> map1 = new HashMap<>();
+        map1.put("A", 10);
+        map1.put("B", 20);
+
+        HashMap<String, Integer> map2 = new HashMap<>();
+        map2.put("B", 30);
+        map2.put("C", 40);
+
+        map1.putAll(map2);
+
+        System.out.println("Merged Map: " + map1);
+    }
+}
